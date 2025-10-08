@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Comparison Result</title>
+    <link rel="stylesheet" href="{% static 'matcher/style.css' %}">
+</head>
+<body>
+    <h1>Comparison Result</h1>
+    <p><strong>Invoice File:</strong> {{ invoice_name }}</p>
+    <p><strong>PO File:</strong> {{ po_name }}</p>
+
+    <h2>Status: {{ status }}</h2>
+    <p>{{ message }}</p>
+
+    <h3>Invoice Data:</h3>
+    <pre>{% for line in invoice_data %}{{ line }}
+{% endfor %}</pre>
+
+    <h3>PO Data:</h3>
+    <pre>{% for line in po_data %}{{ line }}
+{% endfor %}</pre>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice vs PO Matcher</title>
+    <link rel="stylesheet" href="{% static 'matcher/style.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <h1>Invoice vs Purchase Order Matcher</h1>
+
+            <form action="{% url 'compare' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="file-input">
+                    <label>Invoice PDF:</label>
+                    <input type="file" name="invoice_file" required>
+                </div>
+                <div class="file-input">
+                    <label>PO PDF:</label>
+                    <input type="file" name="po_file" required>
+                </div>
+                <button type="submit" class="btn">Compare</button>
+            </form>
+
+            {% if match is not none %}
+                <div class="result">
+                    <h2>Similarity Result</h2>
+                    <p>The PDFs are <strong>{{ match }}%</strong> similar.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

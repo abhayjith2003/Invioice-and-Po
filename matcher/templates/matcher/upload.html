@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice PO Matcher</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 600px;
+            text-align: center;
+        }
+        input[type=file] {
+            margin: 10px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Invoice vs PO Matcher</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="invoice_file" required><br>
+            <input type="file" name="po_file" required><br>
+            <button type="submit">Compare</button>
+        </form>
+
+        <div class="result">
+            <h3>Status: {{ status }}</h3>
+            {% if invoice_file %}
+                <p><strong>Invoice File:</strong> {{ invoice_file }}</p>
+                <p><strong>PO File:</strong> {{ po_file }}</p>
+                <h4>Invoice Data:</h4>
+                <pre>{{ invoice_data }}</pre>
+                <h4>PO Data:</h4>
+                <pre>{{ po_data }}</pre>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
